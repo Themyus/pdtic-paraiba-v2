@@ -65,7 +65,10 @@ export default function HomePage() {
       router.push("/cidadao");
     } catch (err) {
       console.error("Erro ao cadastrar:", err);
-      setError(err.message || "Erro ao cadastrar. Verifique os dados e tente novamente.");
+      setError(
+        err.message ||
+          "Erro ao cadastrar. Verifique os dados e tente novamente."
+      );
     } finally {
       setLoading(false);
     }
@@ -77,21 +80,21 @@ export default function HomePage() {
 
   if (showCidadaoAuth) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="min-h-screen bg-neutral-950 flex items-center justify-center p-4">
+        <div className="bg-neutral-900 border-2 border-neutral-800 rounded-2xl shadow p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
           <button
             onClick={() => {
               setShowCidadaoAuth(false);
               setIsLogin(true);
               setError("");
             }}
-            className="text-gray-600 hover:text-gray-800 mb-4"
+            className="text-neutral-300 hover:brightness-75 mb-4"
           >
             <ChevronLeft /> Voltar
           </button>
 
           {/* Tabs Login/Cadastro */}
-          <div className="flex gap-2 mb-6 border-b">
+          <div className="flex gap-2 mb-6">
             <button
               onClick={() => {
                 setIsLogin(true);
@@ -99,8 +102,8 @@ export default function HomePage() {
               }}
               className={`flex-1 py-3 font-semibold transition-colors ${
                 isLogin
-                  ? "text-blue-600 border-b-2 border-blue-600"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "text-lime-300 border-b-2 border-lime-300"
+                  : "text-neutral-400 hover:brightness-110"
               }`}
             >
               Fazer Login
@@ -112,8 +115,8 @@ export default function HomePage() {
               }}
               className={`flex-1 py-3 font-semibold transition-colors ${
                 !isLogin
-                  ? "text-blue-600 border-b-2 border-blue-600"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "text-lime-300 border-b-2 border-lime-300"
+                  : "text-neutral-400 hover:brightness-110"
               }`}
             >
               Cadastrar-se
@@ -123,10 +126,12 @@ export default function HomePage() {
           {/* FORMULÁRIO DE LOGIN */}
           {isLogin ? (
             <>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="text-3xl font-semibold text-neutral-300 mb-2">
                 Acesso do Cidadão
               </h1>
-              <p className="text-gray-600 mb-6">Digite seu CPF para acessar</p>
+              <p className="text-neutral-300 mb-6">
+                Digite seu CPF para acessar
+              </p>
 
               <form onSubmit={handleLogin}>
                 <input
@@ -135,12 +140,12 @@ export default function HomePage() {
                   value={cpfLogin}
                   onChange={(e) => setCpfLogin(e.target.value)}
                   maxLength={14}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg mb-4 focus:border-blue-500 focus:outline-none text-gray-900"
+                  className="w-full px-4 py-3 bg-neutral-950 border-2 border-neutral-800 rounded-lg mb-4 focus:border-lime-300 focus:outline-none text-neutral-200"
                   required
                 />
 
                 {error && (
-                  <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4 text-sm">
+                  <div className="bg-red-950 border border-red-700 text-red-600 px-4 py-3 rounded mb-4 text-sm">
                     {error}
                   </div>
                 )}
@@ -148,7 +153,7 @@ export default function HomePage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400"
+                  className="w-full bg-lime-400 border border-lime-300 text-black py-3 rounded-lg hover:brightness-90 transition-colors disabled:bg-gray-400"
                 >
                   {loading ? "Verificando..." : "Entrar"}
                 </button>
@@ -157,16 +162,16 @@ export default function HomePage() {
           ) : (
             /* FORMULÁRIO DE CADASTRO */
             <>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              <h1 className="text-3xl font-semibold text-neutral-300 mb-2">
                 Cadastro de Cidadão
               </h1>
-              <p className="text-gray-600 mb-6">
+              <p className="text-neutral-400 mb-6">
                 Preencha seus dados para se cadastrar
               </p>
 
               <form onSubmit={handleCadastro} className="space-y-3">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1">
+                  <label className="block text-sm text-neutral-200 mb-1">
                     Nome Completo *
                   </label>
                   <input
@@ -179,13 +184,13 @@ export default function HomePage() {
                       })
                     }
                     required
-                    className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                    className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                   />
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       CPF *
                     </label>
                     <input
@@ -200,11 +205,11 @@ export default function HomePage() {
                       placeholder="000.000.000-00"
                       maxLength={14}
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Data de Nascimento *
                     </label>
                     <input
@@ -217,14 +222,14 @@ export default function HomePage() {
                         })
                       }
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Email *
                     </label>
                     <input
@@ -237,11 +242,11 @@ export default function HomePage() {
                         })
                       }
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Telefone *
                     </label>
                     <input
@@ -256,14 +261,14 @@ export default function HomePage() {
                       placeholder="(00) 00000-0000"
                       maxLength={15}
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       CEP *
                     </label>
                     <input
@@ -278,11 +283,11 @@ export default function HomePage() {
                       placeholder="00000-000"
                       maxLength={9}
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Rua *
                     </label>
                     <input
@@ -295,14 +300,14 @@ export default function HomePage() {
                         })
                       }
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Número *
                     </label>
                     <input
@@ -315,11 +320,11 @@ export default function HomePage() {
                         })
                       }
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-1">
+                    <label className="block text-sm text-neutral-200 mb-1">
                       Bairro *
                     </label>
                     <input
@@ -332,13 +337,13 @@ export default function HomePage() {
                         })
                       }
                       required
-                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-gray-900"
+                      className="w-full px-4 py-2 bg-neutral-950 border-2 border-neutral-800 rounded-lg focus:border-lime-300 focus:outline-none text-neutral-200"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm">
+                  <div className="bg-red-950 border border-red-700 text-red-600 px-4 py-3 rounded text-sm">
                     {error}
                   </div>
                 )}
@@ -346,7 +351,7 @@ export default function HomePage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400"
+                  className="w-full bg-lime-400 text-black py-3 rounded-lg hover:brightness-90 transition-colors disabled:bg-gray-400"
                 >
                   {loading ? "Cadastrando..." : "Criar Conta e Entrar"}
                 </button>
@@ -359,10 +364,10 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br bg-neutral-950 flex items-center justify-center p-4">
       <div className="text-center">
-        <div className="bg-white rounded-2xl shadow-2xl p-12 mb-8">
-          <h1 className="text-5xl font-bold text-gray-900 mb-3">
+        <div className="bg-neutral-900 border-2 border-neutral-800 rounded-2xl shadow p-12 mb-8">
+          <h1 className="text-4xl text-gray-100 mb-3">
             Sistema de Eventos Esportivos
           </h1>
           <p className="text-xl text-gray-600 mb-8">PDTIC Paraíba</p>
@@ -371,21 +376,21 @@ export default function HomePage() {
             {/* Card Cidadão */}
             <button
               onClick={() => setShowCidadaoAuth(true)}
-              className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl p-8 hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg"
+              className="bg-neutral-800 text-white rounded-xl border-4 border-neutral-700 p-8 hover:brightness-105 shadow"
             >
-              <div className="text-6xl mb-4 flex justify-center">
+              <div className="text-6xl text-lime-300 font-bold mb-4 flex justify-center">
                 <UserRound />
               </div>
-              <h2 className="text-2xl font-bold mb-2">Sou Cidadão</h2>
-              <p className="text-blue-100">Ver eventos e fazer agendamentos</p>
+              <h2 className="text-2xl mb-2">Sou Cidadão</h2>
+              <p className="text-lime-100">Ver eventos e fazer agendamentos</p>
             </button>
 
             {/* Card Prefeitura */}
             <button
               onClick={handlePrefeituraAccess}
-              className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl p-8 hover:from-purple-600 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
+              className="bg-neutral-800 text-white rounded-xl border-4 border-neutral-700 p-8 hover:brightness-105 shadow"
             >
-              <div className="text-6xl mb-4 flex justify-center">
+              <div className="text-6xl text-yellow-400 font-bold mb-4 flex justify-center">
                 <Landmark />
               </div>
               <h2 className="text-2xl font-bold mb-2">Sou da Prefeitura</h2>
@@ -395,7 +400,7 @@ export default function HomePage() {
         </div>
 
         <p className="text-white text-sm opacity-75">
-          © 2024 PDTIC Paraíba - Sistema de Gestão de Eventos Esportivos
+          © 2025 PDTIC Paraíba - Sistema de Gestão de Eventos Esportivos
         </p>
       </div>
     </div>
